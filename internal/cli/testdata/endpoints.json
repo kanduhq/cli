@@ -1,0 +1,269 @@
+{
+  "/identity": [
+    "get"
+  ],
+  "/{workspace}": [
+    "get",
+    "patch"
+  ],
+  "/{workspace}/boards": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/boards/{board}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/boards/{board}/accesses": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/boards/{board}/accesses/{access}": [
+    "delete",
+    "get"
+  ],
+  "/{workspace}/boards/{board}/cards": [
+    "post"
+  ],
+  "/{workspace}/boards/{board}/columns": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/boards/{board}/columns/{column}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/boards/{board}/events": [
+    "get"
+  ],
+  "/{workspace}/boards/{board}/events/{event}": [
+    "get"
+  ],
+  "/{workspace}/boards/{board}/involvement": [
+    "patch"
+  ],
+  "/{workspace}/boards/{board}/pages": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/boards/{board}/publication": [
+    "delete",
+    "get",
+    "post"
+  ],
+  "/{workspace}/boards/{board}/webhooks": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/boards/{board}/webhooks/{webhook}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/boards/{board}/webhooks/{webhook}/activation": [
+    "post"
+  ],
+  "/{workspace}/boards/{board}/webhooks/{webhook}/deliveries": [
+    "get"
+  ],
+  "/{workspace}/boards/{board}/webhooks/{webhook}/deliveries/{delivery}": [
+    "get"
+  ],
+  "/{workspace}/boards/{board}/webhooks/{webhook}/signing-secret": [
+    "post"
+  ],
+  "/{workspace}/cards": [
+    "get"
+  ],
+  "/{workspace}/cards/{card}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/cards/{card}/assignments": [
+    "post"
+  ],
+  "/{workspace}/cards/{card}/assignments/{assignee}": [
+    "delete"
+  ],
+  "/{workspace}/cards/{card}/board": [
+    "patch"
+  ],
+  "/{workspace}/cards/{card}/closure": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/comments": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/comments/{comment}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/cards/{card}/comments/{comment}/reactions": [
+    "post"
+  ],
+  "/{workspace}/cards/{card}/comments/{comment}/reactions/{reaction}": [
+    "delete"
+  ],
+  "/{workspace}/cards/{card}/events": [
+    "get"
+  ],
+  "/{workspace}/cards/{card}/files": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/files/{file}": [
+    "delete",
+    "get"
+  ],
+  "/{workspace}/cards/{card}/files/{file}/download": [
+    "get"
+  ],
+  "/{workspace}/cards/{card}/not-now": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/pin": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/promotion": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/publication": [
+    "post"
+  ],
+  "/{workspace}/cards/{card}/reactions": [
+    "post"
+  ],
+  "/{workspace}/cards/{card}/reactions/{reaction}": [
+    "delete"
+  ],
+  "/{workspace}/cards/{card}/read": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/self-assignment": [
+    "post"
+  ],
+  "/{workspace}/cards/{card}/steps": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/steps/{step}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/cards/{card}/tags": [
+    "post"
+  ],
+  "/{workspace}/cards/{card}/tags/{tag}": [
+    "delete"
+  ],
+  "/{workspace}/cards/{card}/triage": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/cards/{card}/watch": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/columns/{column}/left-position": [
+    "post"
+  ],
+  "/{workspace}/columns/{column}/right-position": [
+    "post"
+  ],
+  "/{workspace}/filters": [
+    "get",
+    "post"
+  ],
+  "/{workspace}/filters/{filter}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/join-code": [
+    "get",
+    "patch"
+  ],
+  "/{workspace}/join-code/reset": [
+    "post"
+  ],
+  "/{workspace}/notifications": [
+    "get"
+  ],
+  "/{workspace}/notifications/read": [
+    "post"
+  ],
+  "/{workspace}/notifications/{notification}": [
+    "get"
+  ],
+  "/{workspace}/notifications/{notification}/read": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/pages": [
+    "get"
+  ],
+  "/{workspace}/pages/{document}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/pages/{document}/archival": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/pages/{document}/board": [
+    "patch"
+  ],
+  "/{workspace}/pages/{document}/pin": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/pages/{document}/publication": [
+    "delete",
+    "post"
+  ],
+  "/{workspace}/pins": [
+    "get"
+  ],
+  "/{workspace}/pins/pages": [
+    "get"
+  ],
+  "/{workspace}/search": [
+    "get"
+  ],
+  "/{workspace}/search/pages": [
+    "get"
+  ],
+  "/{workspace}/settings": [
+    "get",
+    "patch"
+  ],
+  "/{workspace}/tags": [
+    "get"
+  ],
+  "/{workspace}/tags/{tag}": [
+    "get"
+  ],
+  "/{workspace}/users": [
+    "get"
+  ],
+  "/{workspace}/users/{user}": [
+    "delete",
+    "get",
+    "patch"
+  ],
+  "/{workspace}/users/{user}/role": [
+    "patch"
+  ]
+}
