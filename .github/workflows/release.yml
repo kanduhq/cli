@@ -40,6 +40,7 @@ jobs:
           version=${GITHUB_REF_NAME#v}
           sum() { grep " kandu_$1.tar.gz\$" dist/checksums.txt | cut -d' ' -f1; }
           url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
+          gh auth setup-git
           gh repo clone kanduhq/homebrew-tap tap
           mkdir -p tap/Formula
           cat > tap/Formula/kandu.rb <<EOF
