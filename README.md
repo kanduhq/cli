@@ -18,7 +18,7 @@ brew install kanduhq/tap/kandu
 Or with the install script, which checks the download against the release checksums:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/kanduhq/cli/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/kanduhq/cli/0.x/scripts/install.sh | sh
 ```
 
 `KANDU_VERSION=v0.1.0` installs a given version, and `KANDU_INSTALL_DIR` picks where it goes (default `/usr/local/bin`, or `~/.local/bin` when that isn't writable).
