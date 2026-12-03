@@ -58,6 +58,7 @@ jobs:
             desc "Work with Kandu boards, cards and pages from the terminal"
             homepage "https://github.com/kanduhq/cli"
             version "$version"
+            license "MIT"
 
             on_macos do
               on_arm do

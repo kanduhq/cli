@@ -63,3 +63,7 @@ KANDU_URL=http://localhost:8000 KANDU_TOKEN=kandu_… go run ./cmd/kandu card li
 `go test ./...` also checks that every command calls only endpoints in Kandu's API spec, kept in `internal/cli/testdata/endpoints.json`. Refresh it after Kandu's API changes with `scripts/update-endpoints.sh ../kandu/docs/api/openapi.json`, or test against the latest spec without saving it: `KANDU_OPENAPI=https://kandu.example.com/docs/api/openapi.json go test ./...`.
 
 Push a `v*` tag to release: the workflow builds every platform, publishes the release with `checksums.txt`, and updates the formula in `kanduhq/homebrew-tap` (it needs a `HOMEBREW_TAP_TOKEN` secret that can push there).
+
+## License
+
+Kandu CLI is open-source software licensed under the [MIT license](LICENSE).
