@@ -17,3 +17,17 @@ jobs:
       - run: go vet ./...
       - run: go test ./...
       - run: for f in scripts/*.sh; do sh -n "$f"; done
+
+  windows-install:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v5
+      # Restricted is what a new Windows machine has.
+      - shell: cmd
+        run: ${{ matrix.shell }} -NoProfile -ExecutionPolicy Restricted -Command "$ErrorActionPreference = 'Stop'; Get-Content -Raw scripts/install.ps1 | Invoke-Expression; kandu --version"
+      - name: Find kandu from a new window
+        shell: cmd
+        run: ${{ matrix.shell }} -NoProfile -Command "$env:Path = [Environment]::GetEnvironmentVariable('Path', 'User'); kandu --version; if (-not $?) { exit 1 }"

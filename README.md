@@ -15,13 +15,19 @@ kandu card close BREW-42
 brew install kanduhq/tap/kandu
 ```
 
-Or with the install script, which checks the download against the release checksums:
+Or on macOS and Linux with the install script, which checks the download against the release checksums, as the Windows one does:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/kanduhq/cli/0.x/scripts/install.sh | sh
 ```
 
-`KANDU_VERSION=v0.1.0` installs a given version, and `KANDU_INSTALL_DIR` picks where it goes (default `/usr/local/bin`, or `~/.local/bin` when that isn't writable).
+On Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/kanduhq/cli/0.x/scripts/install.ps1 | iex
+```
+
+Both scripts read two environment variables. `KANDU_VERSION=v0.1.0` installs a given version, and `KANDU_INSTALL_DIR` picks where it goes. The default is `/usr/local/bin`, or `~/.local/bin` when that isn't writable; on Windows it is `%LOCALAPPDATA%\Programs\kandu`, which the script adds to your `PATH`.
 
 Or download a binary from [Releases](https://github.com/kanduhq/cli/releases).
 
