@@ -61,10 +61,13 @@ Output is JSON whenever stdout is not a terminal; `--fields key,title` trims it.
 Needs Go 1.27.
 
 ```sh
+git config core.hooksPath .githooks
 go test ./...
 go run ./cmd/kandu --help
 KANDU_URL=http://localhost:8000 KANDU_TOKEN=kandu_… go run ./cmd/kandu card list
 ```
+
+The first line turns on a check that stops a push containing a real key from your environment.
 
 `go test ./...` also checks that every command calls only endpoints in Kandu's API spec, kept in `internal/cli/testdata/endpoints.json`. Refresh it after Kandu's API changes with `scripts/update-endpoints.sh ../kandu/docs/api/openapi.json`, or test against the latest spec without saving it: `KANDU_OPENAPI=https://kandu.example.com/docs/api/openapi.json go test ./...`.
 

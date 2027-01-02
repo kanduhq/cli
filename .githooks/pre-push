@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# kanduhq/cli and kanduhq/website hold this file as .githooks/pre-push: change all three together.
+# Must run on macOS's bash 3.2 and BSD tools.
+set -euo pipefail
+export LC_ALL=C
+
+added="$(mktemp)"
+trap 'rm -f "$added"' EXIT
+
+# Only commits this remote already has are skipped: a first push to a new repo must check everything,
+# even what another remote holds.
+while read -r _ commit _ _; do
+  [[ "$commit" =~ ^0+$ ]] && continue
+  git log --format=%B "$commit" --not --remotes="$1" >>"$added"
+  # --text, or a file that .gitattributes marks binary or -diff goes unchecked.
+  git log -p --cc --text --no-color --no-ext-diff --no-textconv --format= "$commit" --not --remotes="$1" |
+    sed -n '/^+/p' >>"$added"
+done
+
+newline=$'\n'
+leaked=''
+
+# A key file is checked line by line, without the BEGIN and END lines every key shares.
+lines_of() {
+  {
+    printf '%s\n' "${2//\\n/$newline}"
+    case "$1" in
+      *BASE64 | *B64) printf '%s' "$2" | openssl base64 -d -A 2>/dev/null || true ;;
+    esac
+  } | tr -d '\000\r' | sed -n '/^-----/d; /^.\{12,\}$/p'
+}
+
+# Keep case and comments out of $(...): bash 3.2 misparses them there, and the hook then lets every push through.
+check() {
+  local name=$1 value=${2#base64:} lines
+  case "$name" in
+    *TLS_KEY) return 0 ;;
+    *KEY | *SECRET | *TOKEN | *PASSWORD | *BASE64 | *B64 | *ACCESS_KEY_ID) ;;
+    *URL) [[ "$value" == *://*:*@* ]] || return 0 ;;
+    *) return 0 ;;
+  esac
+
+  lines="$(lines_of "$name" "$value")"
+
+  if [[ -n "$lines" ]] && grep -qaF -f <(printf '%s\n' "$lines") "$added"; then
+    leaked="$leaked  $name$newline"
+  fi
+}
+
+for name in $(compgen -e); do
+  check "$name" "${!name}"
+done
+
+env_file="$(git rev-parse --show-toplevel)/.env"
+if [[ -f "$env_file" ]]; then
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ "$line" =~ ^(export )?([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]] || continue
+    name=${BASH_REMATCH[2]} value=${BASH_REMATCH[3]%$'\r'}
+    case "$value" in
+      \"*) value=${value#\"} value=${value%%\"*} ;;
+      \'*) value=${value#\'} value=${value%%\'*} ;;
+      *) value=${value%% #*} ;;
+    esac
+    check "$name" "$value"
+  done <"$env_file"
+fi
+
+[[ -n "$leaked" ]] || exit 0
+
+{
+  echo 'Push stopped: these commits contain the real value of'
+  printf '%s' "$leaked" | sort -u
+  echo 'Take it out of every commit being pushed, not only the latest. Do not skip this check with --no-verify.'
+} >&2
+exit 1
